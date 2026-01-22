@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>💙 Birthday Card Generator</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+      color: #1e3a8a;
+      min-height: 100vh;
+    }
+
+    h1 {
+      text-align: center;
+      padding: 24px;
+      margin: 0;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white;
+      font-size: 2.6rem;
+      letter-spacing: 1px;
+    }
+
+    h2 {
+      font-family: "Georgia", serif;
+      color: #1e40af;
+      text-align: center;
+    }
+
+    .subtitle {
+      font-style: italic;
+      color: #1e40af;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* ===== FORM VIEW ===== */
+    .form-view {
+      max-width: 520px;
+      margin: 40px auto;
+      background: white;
+      padding: 28px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+
+    label {
+      display: block;
+      margin-top: 14px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid #93c5fd;
+      font-size: 1rem;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    /* ===== CARD VIEW ===== */
+    .card-view {
+      display: none;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 40px;
+      background:
+        linear-gradient(90deg, #ffffff 49.5%, #dbeafe 50%, #ffffff 50.5%);
+      border-radius: 20px;
+      box-shadow:
+        inset 0 0 0 8px #bfdbfe,
+        0 15px 35px rgba(0,0,0,0.25);
+      animation: fadeIn 0.6s ease;
+    }
+
+    .card-view h3 {
+      text-align: center;
+      font-size: 2.2rem;
+      color: #1d4ed8;
+      margin-top: 0;
+    }
+
+    .card-view p {
+      font-size: 1.25rem;
+      line-height: 1.7;
+      text-align: center;
+      color: #1e3a8a;
+      padding: 10px;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .secondary {
+      background: #93c5fd;
+      color: #1e3a8a;
+    }
+
+    .secondary:hover {
+      background: #60a5fa;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>💙 Birthday Card Studio 💙</h1>
+
+<!-- FORM VIEW -->
+<div class="form-view" id="formView">
+  <h2>Create a Card</h2>
+  <div class="subtitle">Fill it out, then reveal the card ✨</div>
+
+  <label>Name</label>
+  <input id="name">
+
+  <label>Age</label>
+  <input id="age" type="number">
+
+  <label>Hobby</label>
+  <input id="hobby">
+
+  <label>Adjective</label>
+  <input id="adjective">
+
+  <label>Plural Noun</label>
+  <input id="pluralNoun">
+
+  <div class="button-group">
+    <button onclick="feelingLucky()">🎲 I’m Feeling Lucky</button>
+    <button onclick="generateCard()">🎉 Generate Card</button>
+  </div>
+</div>
+
+<!-- CARD VIEW -->
+<div class="card-view" id="cardView">
+  <h3 id="cardTitle"></h3>
+  <p id="cardMessage"></p>
+
+  <div class="card-actions">
+    <button class="secondary" onclick="copyCard()">📋 Copy Card</button>
+    <button onclick="resetForm()">🔁 Create Another</button>
+  </div>
+</div>
+
+<script>
+const randomData = {
+  names: ["Alex", "Jamie", "Taylor", "Sam", "Chris"],
+  hobbies: ["gaming", "cooking", "cycling", "napping", "overthinking"],
+  adjectives: ["legendary", "chaotic", "magnificent", "questionable", "iconic"],
+  pluralNouns: ["penguins", "tacos", "emails", "candles", "bad decisions"]
+};
+
+function randomPick(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function feelingLucky() {
+  name.value = randomPick(randomData.names);
+  age.value = Math.floor(Math.random() * 40) + 18;
+  hobby.value = randomPick(randomData.hobbies);
+  adjective.value = randomPick(randomData.adjectives);
+  pluralNoun.value = randomPick(randomData.pluralNouns);
+}
+
+function generateCard() {
+  if (![name.value, age.value, hobby.value, adjective.value, pluralNoun.value].every(v => v)) {
+    alert("Please fill in all fields 💙");
+    return;
+  }
+
+  const message = `
+Turning ${age.value} means you are officially ${adjective.value}.
+Your love for ${hobby.value} continues to inspire those around you
+(and mildly confuse the rest of us).
+
+May your year be filled with joy, laughter,
+and significantly fewer ${pluralNoun.value}.
+  `.trim();
+
+  document.getElementById("cardTitle").innerText = `Happy Birthday ${name.value}! 🎂`;
+  document.getElementById("cardMessage").innerHTML = message.replace(/\n/g, "<br>");
+
+  formView.style.display = "none";
+  cardView.style.display = "block";
+}
+
+function copyCard() {
+  const text = document.getElementById("cardTitle").innerText + "\n\n" +
+               document.getElementById("cardMessage").innerText;
+  navigator.clipboard.writeText(text);
+  alert("Card copied to clipboard 💙");
+}
+
+function resetForm() {
+  formView.style.display = "block";
+  cardView.style.display = "none";
+  name.value = age.value = hobby.value = adjective.value = pluralNoun.value = "";
+}
+
+const name = document.getElementById("name");
+const age = document.getElementById("age");
+const hobby = document.getElementById("hobby");
+const adjective = document.getElementById("adjective");
+const pluralNoun = document.getElementById("pluralNoun");
+const formView = document.getElementById("formView");
+const cardView = document.getElementById("cardView");
+</script>
+
+</body>
+</html>
